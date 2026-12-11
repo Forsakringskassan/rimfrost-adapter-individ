@@ -1,7 +1,15 @@
 {
   "request": {
-    "method": "GET",
-    "urlPathPattern": "/individ/c4cf4609-fbb1-44cf-915f-13e716eee82d"
+    "method": "POST",
+    "urlPath": "/individ/sok",
+    "bodyPatterns": [
+      {
+        "equalToJson": {
+          "typId": "4c34906c-03d9-425f-9a1a-062ef6eb88c7",
+          "varde": "19990101-5555"
+        }
+      }
+    ]
   },
   "response": {
     "status": 500,

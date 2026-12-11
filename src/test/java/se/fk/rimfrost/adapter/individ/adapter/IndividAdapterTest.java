@@ -8,13 +8,14 @@ import jakarta.ws.rs.WebApplicationException;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import se.fk.rimfrost.adapter.individ.model.Idtyp;
+import se.fk.rimfrost.adapter.individ.model.ImmutableIdtyp;
 import se.fk.rimfrost.adapter.individ.model.ImmutableIndivid;
 
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @QuarkusComponentTest(value =
 {
@@ -22,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 })
 public class IndividAdapterTest
 {
+   private static final UUID PNR_TYP_ID = UUID.fromString("4c34906c-03d9-425f-9a1a-062ef6eb88c7");
+
    private static WireMockServer server;
 
    @BeforeAll
@@ -45,41 +48,36 @@ public class IndividAdapterTest
       }
    }
 
-   @Test
-   void testGetIndivid200(IndividAdapter individAdapter)
+   private static Idtyp idtyp(String varde)
    {
-      UUID id = UUID.fromString("ed7a3aba-7ba7-4639-b92f-87a8bb26989b");
+      return ImmutableIdtyp.builder()
+            .typId(PNR_TYP_ID)
+            .varde(varde)
+            .build();
+   }
+
+   @Test
+   void testSearchIndivid200(IndividAdapter individAdapter)
+   {
       var expectedResponse = ImmutableIndivid.builder()
-            .id(id)
-            .typ("Pnr")
-            .varde("19990101-9999")
+            .id(UUID.fromString("ed7a3aba-7ba7-4639-b92f-87a8bb26989b"))
             .build();
 
-      var response = individAdapter.getIndivid(id);
+      var response = individAdapter.searchIndivid(idtyp("19990101-9999"));
       assertEquals(expectedResponse, response);
    }
 
    @Test
-   void testGetIndivid404(IndividAdapter individAdapter)
+   void testSearchIndivid404(IndividAdapter individAdapter)
    {
-      UUID id = UUID.fromString("0f7f6cd3-4a2a-4244-890e-a3020e08a579");
-      var response = individAdapter.getIndivid(id);
+      var response = individAdapter.searchIndivid(idtyp("19990101-0000"));
       assertNull(response);
    }
 
    @Test
-   void testGetIndivid500(IndividAdapter individAdapter)
+   void testSearchIndivid500(IndividAdapter individAdapter)
    {
-      UUID id = UUID.fromString("c4cf4609-fbb1-44cf-915f-13e716eee82d");
-
-      try
-      {
-         var response = individAdapter.getIndivid(id);
-         fail();
-      }
-      catch (Exception e)
-      {
-         assertInstanceOf(WebApplicationException.class, e);
-      }
+      assertThrows(WebApplicationException.class,
+            () -> individAdapter.searchIndivid(idtyp("19990101-5555")));
    }
 }

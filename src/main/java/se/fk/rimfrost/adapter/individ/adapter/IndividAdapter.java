@@ -7,10 +7,9 @@ import jakarta.ws.rs.WebApplicationException;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import se.fk.github.jaxrsclientfactory.JaxrsClientFactory;
 import se.fk.github.jaxrsclientfactory.JaxrsClientOptionsBuilders;
+import se.fk.rimfrost.adapter.individ.model.Idtyp;
 import se.fk.rimfrost.adapter.individ.model.Individ;
 import se.fk.rimfrost.api.individ.jaxrsspec.controllers.generatedsource.IndividControllerApi;
-
-import java.util.UUID;
 
 @SuppressWarnings("unused")
 @ApplicationScoped
@@ -32,18 +31,18 @@ public class IndividAdapter
                   .build());
    }
 
-   public Individ getIndivid(UUID individId)
+   public Individ searchIndivid(Idtyp idtyp)
    {
       try
       {
-         var apiResponse = individClient.individIdGet(individId);
+         var apiResponse = individClient.searchIndivid(mapper.toApiIdtyp(idtyp));
          return mapper.toIndivid(apiResponse);
       }
       catch (WebApplicationException ex)
       {
          if (ex.getResponse().getStatus() == 404)
          {
-            // return null or an empty response instead of throwing
+            // return null instead of throwing when no individ matches
             return null;
          }
          throw ex; // rethrow other exceptions

@@ -8,8 +8,4 @@ import java.util.UUID;
 public interface Individ
 {
    UUID id();
-
-   String typ();
-
-   String varde();
 }
