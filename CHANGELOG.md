@@ -2,6 +2,13 @@
 
 Changelog of rimfrost-adapter-individ.
 
+## 0.0.3 (2026-12-11)
+
+### Bug Fixes
+
+-  pnr ([e69d6](https://github.com/Forsakringskassan/rimfrost-adapter-individ/commit/e69d6a789fe3385) Nils Elveros)  
+-  align adapter with new openapi spec ([9b157](https://github.com/Forsakringskassan/rimfrost-adapter-individ/commit/9b15762a8ef435a) Nils Elveros)  
+
 ## 0.0.2 (2026-03-30)
 
 ### Bug Fixes
