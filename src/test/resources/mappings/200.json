@@ -1,7 +1,15 @@
 {
   "request": {
-    "method": "GET",
-    "urlPathPattern": "/individ/ed7a3aba-7ba7-4639-b92f-87a8bb26989b"
+    "method": "POST",
+    "urlPath": "/individ/sok",
+    "bodyPatterns": [
+      {
+        "equalToJson": {
+          "typId": "4c34906c-03d9-425f-9a1a-062ef6eb88c7",
+          "varde": "19990101-9999"
+        }
+      }
+    ]
   },
   "response": {
     "status": 200,
@@ -9,9 +17,7 @@
       "Content-Type": "application/json"
     },
     "jsonBody": {
-      "id": "ed7a3aba-7ba7-4639-b92f-87a8bb26989b",
-      "typ": "Pnr",
-      "varde": "19990101-9999"
+      "id": "ed7a3aba-7ba7-4639-b92f-87a8bb26989b"
     }
   }
 }
