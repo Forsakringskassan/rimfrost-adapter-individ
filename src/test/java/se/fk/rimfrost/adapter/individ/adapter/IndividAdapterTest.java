@@ -70,7 +70,7 @@ public class IndividAdapterTest
    @Test
    void testSearchIndivid404(IndividAdapter individAdapter)
    {
-      var response = individAdapter.searchIndivid(idtyp("19990101-0000"));
+      var response = individAdapter.searchIndivid(idtyp("19990101-0001"));
       assertNull(response);
    }
 
