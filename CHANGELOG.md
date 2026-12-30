@@ -2,6 +2,12 @@
 
 Changelog of rimfrost-adapter-individ.
 
+## 0.1.0 (2026-12-29)
+
+### Features
+
+-  lägg till dep-check workflow för interna beroenden ([9d0ec](https://github.com/Forsakringskassan/rimfrost-adapter-individ/commit/9d0eca86e3cf0e0) Ulf Slunga)  
+
 ## 0.0.3 (2026-12-11)
 
 ### Bug Fixes
